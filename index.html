@@ -885,7 +885,7 @@ AI לסיכום רבעון, 8 דק' = AI for quarterly summaries, 8 min
 להעלות חוזים או דוחות חסויים לכלי חיצוני = Upload confidential contracts or reports to an external tool
 לשתף תוצר מחוץ לארגון בלי אישור = Share outputs outside the company without approval
 לשאול את בוסטי = Ask Boosty
-יש דוגמה ממשאבי אנוש? = Got an example from HR?
+אני לא יודע/ת מאיפה להתחיל = I don't know where to start
 עובדים שואלים שוב ושוב כמה ימי חופשה נשארו להם. מי ששואל עונה לכל אחד מחדש. Builder שואל: מה חוזר כאן, ואיך עונים על זה פעם אחת? = Employees keep asking how many vacation days they have left. An asker answers each one from scratch. A Builder asks: what repeats here, and how do we answer it once?
 מותר להשתמש בנתוני עובדים? = Can I use employee data?
 אפשר, אבל בזהירות = Yes, but carefully
@@ -1461,7 +1461,8 @@ AI לסיכום רבעון, 8 דק' = AI for quarterly summaries, 8 min
 מתאים לעבודה עם טקסט וקבצים. = is a good fit for working with text and files.
 מתאים כשאנשים אחרים שואלים והכלי עונה. = is a good fit when other people ask and the tool answers.
 נוסח טוב כולל תפקיד, משימה, כללים ודוגמה. אפשר לספר לי על המשימה, וננסח אותו יחד. = A good prompt includes a role, a task, rules and an example. Tell me about the task and we'll write it together.
-טוקן הוא יחידת טקסט קטנה שה-AI קורא וכותב. ככל שהטקסט ארוך יותר, הוא צורך יותר טוקנים. = A token is a small unit of text that AI reads and writes. The longer the text, the more tokens it uses.`.split('\n').forEach(l=>{const i=l.indexOf(' = ');if(i<0)return;const h=l.slice(0,i),e=l.slice(i+3).replace(/^_|_$/g,' ');DICT[h]=e;if(!(e in BACK))BACK[e]=h;
+טוקן הוא יחידת טקסט קטנה שה-AI קורא וכותב. ככל שהטקסט ארוך יותר, הוא צורך יותר טוקנים. = A token is a small unit of text that AI reads and writes. The longer the text, the more tokens it uses.
+זה בסדר גמור, מתחילים בקטן. חושבים על משימה אחת שחוזרת אצלך שוב ושוב. מה מכאן הכי מוכר לך? אפשר גם לכתוב משימה אחרת. = That's perfectly fine, we'll start small. Think of one task that keeps coming back. Which of these feels most familiar? You can also write a different one.`.split('\n').forEach(l=>{const i=l.indexOf(' = ');if(i<0)return;const h=l.slice(0,i),e=l.slice(i+3).replace(/^_|_$/g,' ');DICT[h]=e;if(!(e in BACK))BACK[e]=h;
   if(/^[א-ת]+ [א-ת]+$/.test(h)&&/^[A-Z][a-z]+ [A-Z][a-z]+$/.test(e)){const a=h.split(' ')[0];if(!(a in DICT))DICT[a]=e.split(' ')[0]}});
 const HEB=/[\u0590-\u05FF]/;let EN=false;
 const RULES=[
@@ -1587,11 +1588,12 @@ mscrim.onclick=e=>{if(e.target===mscrim)closeModal()};
 
 /* ---------- buddy (companion bot): every answer stays inside the chat ---------- */
 const BUD={
+ beg:{q:'אני לא יודע/ת מאיפה להתחיל',re:/מאיפה (להתחיל|מתחילים)|איך (להתחיל|מתחילים)|לא יודע(ת|\/ת)? מאיפה|where (do i|to|should i) (start|begin)|how (do i|to|should i) (start|begin)/i},
  watch:{re:/לשים לב|להיזהר|טעויות|watch|pay attention|mistake|look out/i,a:'שלושה דברים:<ul class="bl"><li>מתחילים ממשימה אחת קטנה.</li><li>מגדירים מראש איך נראית תוצאה טובה.</li><li>בודקים כל תוצאה לפני שהיא יוצאת.</li></ul>'},
  tool:{re:/איזה כלי|באיזה כלי|which tool|what tool/i,a:'<b>Copilot</b> מתאים לעבודה עם טקסט וקבצים.<br><b>Copilot Studio</b> מתאים כשאנשים אחרים שואלים והכלי עונה.'},
  prm:{re:/פרומפט|לנסח|ניסוח|prompt/i,a:'נוסח טוב כולל תפקיד, משימה, כללים ודוגמה. אפשר לספר לי על המשימה, וננסח אותו יחד.'},
  tok:{re:/טוקן|token/i,a:'טוקן הוא יחידת טקסט קטנה שה-AI קורא וכותב. ככל שהטקסט ארוך יותר, הוא צורך יותר טוקנים.'},
- hr:{q:'יש דוגמה ממשאבי אנוש?',re:/משאבי אנוש|דוגמ|\bhr\b|example/i,a:'עובדים שואלים שוב ושוב כמה ימי חופשה נשארו להם. מי ששואל עונה לכל אחד מחדש. Builder שואל: מה חוזר כאן, ואיך עונים על זה פעם אחת?'},
+ hr:{re:/משאבי אנוש|דוגמ|\bhr\b|example/i,a:'עובדים שואלים שוב ושוב כמה ימי חופשה נשארו להם. מי ששואל עונה לכל אחד מחדש. Builder שואל: מה חוזר כאן, ואיך עונים על זה פעם אחת?'},
  sec:{q:'מותר להשתמש בנתוני עובדים?',re:/נתוני עובדים|אבטח|ביטחון|מותר|אסור|מידע אישי|employee data|security|allowed|personal data/i,a:'<div class="verdict v-warn">אפשר, אבל בזהירות</div>רק בכלים הארגוניים המאושרים, ועדיף עם נתונים אנונימיים. לא מזינים מידע אישי לכלי חיצוני.'},
  idea:{q:'יש לי רעיון. הוא מתאים?',re:/רעיון|לבנות|חוזרת|כל שבוע|כל חודש|כל יום|idea|build|every (week|month|day)/i},
  cur:{re:/cursor|דוח|כספי|report|financ/i,a:'<div class="verdict v-bad">לא ב-Cursor</div>דוח כספי חסוי לא מעלים לכלי פיתוח. אפשר לנתח אותו עם Copilot בסביבה הארגונית.'},
@@ -1613,7 +1615,7 @@ function mountBuddy(root,greet,onClose){
   const bot=(h,opts,then)=>{busy=true;const ty=say('<div class="typing"><i></i><i></i><i></i></div>');setTimeout(()=>{ty.remove();const d=say(h);if(opts){const q=document.createElement('div');q.className='qr';opts.forEach(o=>{const b=document.createElement('button');b.textContent=o;b.onclick=()=>send(o,true);q.appendChild(b)});ms.appendChild(q)}if(then)then(d);busy=false;down()},800)};
   const topic=t=>(Object.entries(BUD).find(([,b])=>b.re.test(t))||[])[0];
   const askQ=pre=>bot((pre?pre+'<br><br>':'')+Q4[F.step],['כן','לא']);
-  const start=()=>{flow({step:-1,q:{}});bot('בואי נבדוק יחד, כאן בצ\'אט. איזו משימה חוזרת אצלך שוב ושוב?',EX)};
+  const start=beg=>{flow({step:-1,q:{}});bot(beg?'זה בסדר גמור, מתחילים בקטן. חושבים על משימה אחת שחוזרת אצלך שוב ושוב. מה מכאן הכי מוכר לך? אפשר גם לכתוב משימה אחרת.':'בואי נבדוק יחד, כאן בצ\'אט. איזו משימה חוזרת אצלך שוב ושוב?',EX)};
   /* personal assistant: after the check Boosty stays and walks through the build, one step at a time */
   const AGAIN='לבדוק רעיון נוסף',HELPME='אני צריכה עזרה',LATER='אחר כך',GO='בוא נתחיל',RES='להמשיך מכאן';
   let C=null;
@@ -1662,7 +1664,7 @@ function mountBuddy(root,greet,onClose){
     C={P,k:0,on:0,rules:[...K[6].rules]};
     bot(`<b class="bv">${P.v[0]}</b>${P.v[1]}<ul class="bk"><li><b>מה בונים:</b> ${K[1]}</li><li><b>באיזה כלי:</b> ${K[5]}</li></ul>אני איתך לאורך כל הדרך, צעד אחר צעד. מתחילים?${saveBtn()}`,[GO,LATER],wire)};
   const answer=t=>{if(C&&C.on===2&&(t===RES||/^(להמשיך|נמשיך|ממשיכים|continue|resume)/i.test(t))){C.on=1;stepNow();return}
-    const k=topic(t);if(k==='idea'){C=null;start();return}
+    const k=topic(t);if(k==='idea'||k==='beg'){C=null;start(k==='beg');return}
     if(k)bot(BUD[k].a,k==='watch'||k==='tool'||k==='prm'?['יש לי רעיון. הוא מתאים?']:null);
     else bot('על זה אין לי עדיין תשובה טובה. אני כן יכול לעזור לך להפוך משימה שחוזרת לכלי, צעד אחר צעד.',['יש לי רעיון. הוא מתאים?','למה לשים לב כשבונים כלי?'])};
   const send=(t,chip)=>{if(busy)return false;clearQr();say(esc(t),'u');inp.focus({preventScroll:true});
@@ -1673,7 +1675,7 @@ function mountBuddy(root,greet,onClose){
     const y=/^(כן|בטח|ברור|נכון|לגמרי|בהחלט|yes|yep|sure|of course)/i.test(t)?1:/^(לא|אין|ממש לא|עדיין|no\b|nope|not )/i.test(t)?0:-1;
     if(y<0){const k=topic(t);askQ(k&&BUD[k].a?BUD[k].a+'<br><br>ונחזור לרעיון שלך:':'כדי להמשיך אני צריך כן או לא.');return true}
     F.q[F.step++]=y;if(F.step<4)askQ();else finish();return true};
-  $$('.sugg button',root).forEach(b=>b.onclick=()=>{if(busy)return;const k=b.dataset.k;clearQr();say(BUD[k].q,'u');if(k==='idea')start();else bot(BUD[k].a)});
+  $$('.sugg button',root).forEach(b=>b.onclick=()=>{if(busy)return;const k=b.dataset.k;clearQr();say(BUD[k].q,'u');if(k==='idea'||k==='beg')start(k==='beg');else bot(BUD[k].a)});
   $('form',root).onsubmit=e=>{e.preventDefault();const v=inp.value.trim();if(v&&send(v))inp.value=''};
   $('.bx',root).onclick=onClose;$('.bgrow',root).onclick=()=>{grow();inp.focus({preventScroll:true})};
   $('.bmin',root).onclick=()=>{shrinkBuddy();setTimeout(down,60)};
