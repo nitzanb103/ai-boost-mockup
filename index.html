@@ -661,7 +661,6 @@ input,textarea{font-family:inherit;font-size:inherit;color:inherit}
 .buddy.chatted .sugg{display:none}
 .bst{font-size:.88em;font-weight:600;color:#B8005F}.bm .bl{list-style:disc;padding-inline-start:20px;margin:8px 0;gap:7px}.bm .bl li::marker{color:var(--m)}
 .bpr{background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:11px 14px;margin:10px 0 0;display:grid;gap:5px}.bnx{margin-top:12px}
-.bigring div b{font-size:23px!important;line-height:1.25;white-space:nowrap}.bigring div span{font-size:17px!important;line-height:1.3;white-space:nowrap}
 .nextu .btn.pri .i{color:#fff!important}
 .news .close:hover{background:rgba(255,255,255,.2);color:#fff}
 .opt.dim:disabled{opacity:.5}.opt:disabled{cursor:default}
@@ -1462,11 +1461,7 @@ AI לסיכום רבעון, 8 דק' = AI for quarterly summaries, 8 min
 מתאים לעבודה עם טקסט וקבצים. = is a good fit for working with text and files.
 מתאים כשאנשים אחרים שואלים והכלי עונה. = is a good fit when other people ask and the tool answers.
 נוסח טוב כולל תפקיד, משימה, כללים ודוגמה. אפשר לספר לי על המשימה, וננסח אותו יחד. = A good prompt includes a role, a task, rules and an example. Tell me about the task and we'll write it together.
-טוקן הוא יחידת טקסט קטנה שה-AI קורא וכותב. ככל שהטקסט ארוך יותר, הוא צורך יותר טוקנים. = A token is a small unit of text that AI reads and writes. The longer the text, the more tokens it uses.
-סיימת = You finished
-פרק אחד = one chapter
-שני פרקים = two chapters
-מתוך חמישה = out of five`.split('\n').forEach(l=>{const i=l.indexOf(' = ');if(i<0)return;const h=l.slice(0,i),e=l.slice(i+3).replace(/^_|_$/g,' ');DICT[h]=e;if(!(e in BACK))BACK[e]=h;
+טוקן הוא יחידת טקסט קטנה שה-AI קורא וכותב. ככל שהטקסט ארוך יותר, הוא צורך יותר טוקנים. = A token is a small unit of text that AI reads and writes. The longer the text, the more tokens it uses.`.split('\n').forEach(l=>{const i=l.indexOf(' = ');if(i<0)return;const h=l.slice(0,i),e=l.slice(i+3).replace(/^_|_$/g,' ');DICT[h]=e;if(!(e in BACK))BACK[e]=h;
   if(/^[א-ת]+ [א-ת]+$/.test(h)&&/^[A-Z][a-z]+ [A-Z][a-z]+$/.test(e)){const a=h.split(' ')[0];if(!(a in DICT))DICT[a]=e.split(' ')[0]}});
 const HEB=/[\u0590-\u05FF]/;let EN=false;
 const RULES=[
@@ -1523,8 +1518,7 @@ const langObs=new MutationObserver(ms=>{for(const m of ms){if(m.type==='attribut
 const styleEl=$('style'),cssHe=styleEl.textContent;
 const mirror=c=>c.split('\n').map(l=>/^(\.logo img|\.slhead \.logo|\.logos|\.cn\{|\.cyc|\.orb|#stage)/.test(l)?l:l.replace(/\b(left|right)\b(?!:50%)/g,x=>x==='left'?'right':'left').replace(/translateX\((-?)(?=[1-9])/g,(m,s)=>`translateX(${s?'':'-'}`).replace(/circle at 0 0/g,'circle at 100% 0')).join('\n')+`
 .fx{transform:scaleX(-1)}.cn,.cm0{direction:ltr}.lane::before{content:"My course"}.ag b{text-align:left!important}
-.st .nm,.st.end .nm{font-size:15.5px}
-.bigring div b{font-size:20px!important}.bigring div span{font-size:16px!important}`;
+.st .nm,.st.end .nm{font-size:15.5px}`;
 function setLang(en){if(en===EN)return;EN=en;const d=document.documentElement;d.lang=en?'en':'he';d.dir=en?'ltr':'rtl';styleEl.textContent=en?mirror(cssHe):cssHe;
   if(en){trTree(document.body);langObs.observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:ATTRS})}
   else{langObs.disconnect();seenT.forEach(([h,e],n)=>{if(n.nodeValue===e)n.nodeValue=h});seenT.clear();
@@ -1713,7 +1707,7 @@ function drawJourney(){$('#stations').innerHTML=`<div class="track"><i id="sprog
  <button class="st end done" data-go="1"><span class="node">${I('check')}</span><span class="nm">מפגש חשיפה והתנסות</span></button>
  <div class="lane">${CH.map((c,k)=>`<button class="st ${c[2]}" ${c[2]==='todo'?'data-toast="הפרק ייפתח בהמשך הקורס"':c[2]==='now'?'data-enter':'data-u="'+(k?MS:UNITS[0].items[0][0])+'"'}><span class="node">${I(c[0])}</span><span class="nm">${c[1]}</span></button>`).join('')}</div>
  <button class="st end" data-toast="כאן יישמר התוצר שלך. בונים אותו בפרק מיינדסט של בילדרים"><span class="node">${I('star')}</span><span class="nm">התוצר שלי</span></button>`;
-$('#detail').innerHTML=`<div class="dwrap"><h2>הקורס שלי</h2><div class="cprog"><div class="bigring" style="--p:${FIN?40:20}%"><div><span>סיימת</span><b>${FIN?'שני פרקים':'פרק אחד'}</b><span>מתוך חמישה</span></div></div><div class="nextu"><span>היחידה הבאה שלך</span><div class="nextbox">${I(curUnit()[2])}<div><b>${curUnit()[0]}</b><span>${curUnit()[3]} דק'</span></div></div><button class="btn pri big" data-enter>להמשיך ללמוד ${I('arrow')}</button></div></div></div>`;if(SAVED)markSaved()}
+$('#detail').innerHTML=`<div class="dwrap"><h2>הקורס שלי</h2><div class="cprog"><div class="bigring" style="--p:${FIN?40:20}%"><div><b dir="ltr">${FIN?2:1}/5</b><span>פרקים</span></div></div><div class="nextu"><span>היחידה הבאה שלך</span><div class="nextbox">${I(curUnit()[2])}<div><b>${curUnit()[0]}</b><span>${curUnit()[3]} דק'</span></div></div><button class="btn pri big" data-enter>להמשיך ללמוד ${I('arrow')}</button></div></div></div>`;if(SAVED)markSaved()}
 function setTrack(){const t=$('.track').getBoundingClientRect(),n=$('#stations .now .node').getBoundingClientRect();$('#sprog').style.width=Math.max((EN?n.left+n.width/2-t.left:t.right-(n.left+n.width/2))/SC,0)+'px'}
 function animateJourney(){$('#sprog').style.transition='none';$('#sprog').style.width=0;setTimeout(()=>{$('#sprog').style.transition='';setTrack()},450)}
 
@@ -1926,7 +1920,7 @@ function fitPane(){const p=$('#player'),b=$('.ub',p),w=p.clientWidth;if(!b||!w)r
   $('.uh',p).style.zoom=Math.min(max,1.05);const ok=()=>b.scrollHeight<=b.clientHeight;b.classList.add('meas');
   let z=max;
   for(;;){b.style.zoom=z;if(z<=1||ok())break;z=Math.max(1,z-.03)}
-  if(z<max&&z>1)b.style.zoom=Math.max(1,z-.015);b.classList.remove('meas')}
+  z=Math.max(.98,z*.9);b.style.zoom=z;while(z>.8&&b.scrollWidth>b.clientWidth+1)b.style.zoom=z-=.03;b.classList.remove('meas')}
 new ResizeObserver(fitPane).observe($('#player'));
 /* draw() refreshes the current step in place; setPane() moves to another step */
 function draw(){runId++;const b=$('#ubody');b.classList.toggle('still',US.drawn===US.step);US.drawn=US.step;RENDER[US.step](b);
