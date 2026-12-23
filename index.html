@@ -659,6 +659,9 @@ input,textarea{font-family:inherit;font-size:inherit;color:inherit}
 .projector{flex-direction:column;gap:22px}.projector .slide{height:690px;flex:none}.next1{font-size:20px;padding:15px 38px}
 /* starter questions leave once a conversation is on */
 .buddy.chatted .sugg{display:none}
+.bst{font-size:.88em;font-weight:600;color:#B8005F}.bm .bl{list-style:disc;padding-inline-start:20px;margin:8px 0;gap:7px}.bm .bl li::marker{color:var(--m)}
+.bpr{background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:11px 14px;margin:10px 0 0;display:grid;gap:5px}.bnx{margin-top:12px}
+.bigring div b{font-size:23px!important;line-height:1.25;white-space:nowrap}.bigring div span{font-size:17px!important;line-height:1.3;white-space:nowrap}
 .nextu .btn.pri .i{color:#fff!important}
 .news .close:hover{background:rgba(255,255,255,.2);color:#fff}
 .opt.dim:disabled{opacity:.5}.opt:disabled{cursor:default}
@@ -909,7 +912,6 @@ AI לסיכום רבעון, 8 דק' = AI for quarterly summaries, 8 min
 כדי להמשיך אני צריך כן או לא. = To continue, I need a yes or a no.
 כן = Yes
 לא = No
-שאלה טובה. בגרסה המלאה אענה לפי תוכן הקורס והנחיות ביטחון המידע של אמדוקס. = Good question. In the full version I'll answer based on the course content and Amdocs' information security guidelines.
 לבדוק רעיון נוסף = Check another idea
 מה בונים: = What to build:
 מה נכנס: = What goes in:
@@ -1406,10 +1408,69 @@ AI לסיכום רבעון, 8 דק' = AI for quarterly summaries, 8 min
 איתי שחר = Itai Shahar
 רותם אלמוג = Rotem Almog
 שקד ברנע = Shaked Barnea
-נ = N`.split('\n').forEach(l=>{const i=l.indexOf(' = ');if(i<0)return;const h=l.slice(0,i),e=l.slice(i+3).replace(/^_|_$/g,' ');DICT[h]=e;if(!(e in BACK))BACK[e]=h;
+נ = N
+אני צריכה עזרה = I need help
+אחר כך = Later
+בוא נתחיל = Let's start
+להמשיך מכאן = Continue from here
+העתקת הנוסח = Copy the prompt
+ההעתקה לא הצליחה. אפשר לסמן את הנוסח ולהעתיק = Copying didn't work. You can select the prompt and copy it
+יצא טוב = It came out well
+חסרים פרטים = Details are missing
+יצא ארוך מדי = It's too long
+הטון לא מתאים = The tone is off
+אם חסר פרט, כתוב שהוא חסר. אל תנחש. = If a detail is missing, say so. Don't guess.
+כתוב עד עשר שורות, ורק את מה שדורש פעולה. = Write up to ten lines, and only what needs action.
+כתוב באותו טון של הדוגמה שצירפתי. = Write in the same tone as the example I attached.
+יש לי דוגמאות = I have examples
+הכללים מתאימים לי = The rules work for me
+להוסיף כלל = Add a rule
+הכלי פתוח = The tool is open
+קיבלתי תוצאה = I got a result
+אפשר להתחיל מדוגמה אחת. מחפשים במייל או בתיקייה תוצאה אחת שהיית שמחה לקבל שוב. אין כזו? כותבים אחת קצרה לבד. = One example is enough to start. Look in your email or folders for one result you'd be happy to get again. Don't have one? Write a short one yourself.
+כלל טוב מתחיל ממה שתמיד מתקנים ידנית. כתבי לי את זה במילים שלך, ואוסיף לרשימה. = A good rule starts with what you always fix by hand. Tell me in your own words and I'll add it to the list.
+אם הכלי לא נפתח, אולי חסרה לך הרשאה. דנה, השגרירה שלך, יכולה לבדוק את זה. בינתיים אפשר להמשיך איתי לנוסח. = If the tool won't open, you may be missing access. Dana, your ambassador, can check. Meanwhile, we can move on to the prompt.
+מעתיקים את הנוסח עם הכפתור, מדביקים בכלי ושולחים. אם הכלי שואל שאלה, עונים לו כמו לעמית חדש. = Copy the prompt with the button, paste it into the tool and send. If the tool asks a question, answer it as you would a new colleague.
+משווים לתוצאה שהיית מכינה לבד. מה הכי בלט לך שלא במקום? = Compare it with the result you would have made yourself. What stood out most as wrong?
+ככה נדע איך נראית תוצאה טובה. = That's how we'll know what a good result looks like.
+ניסחתי לך כללים להתחלה: = I drafted some rules to start with:
+הכנתי לך נוסח פתיחה, עם הכללים שלך בפנים. = I prepared a starting prompt with your rules built in.
+מדביקים בשיחה חדשה, מצרפים דוגמה טובה אחת ומבקשים תוצאה. = Paste it into a new chat, attach one good example and ask for a result.
+מדביקים בשדה ההוראות של הסוכן, מחברים את המסמכים המאושרים ושואלים שאלה אחת. = Paste it into the agent's instructions field, connect the approved documents and ask one question.
+מנסים על שלושה מקרים אמיתיים: = Try it on three real cases:
+איך יצאה התוצאה? = How did the result come out?
+הכלי שלך עובד. כל הכבוד! = Your tool works. Well done!
+נותנים לעמית אחד לנסות, ואז מעלים למאגר הבילדרים. ניסחתי לך תיאור: = Let one colleague try it, then upload it to the Builders' Hub. I drafted a description for you:
+הצורך: = The need:
+מה נבנה: = What was built:
+אין בעיה, שמרתי את המקום. כשנוח לך, ממשיכים מכאן. = No problem, I saved our place. We'll continue from here whenever suits you.
+מתחילים לבנות יחד? = Shall we start building together?
+הוספתי. אלה הכללים שלך: = Added. These are your rules:
+איזה כלל חשוב לך? כתבי לי במשפט אחד. = Which rule matters to you? Tell me in one sentence.
+זה קורה בסבב הראשון. הוספתי לנוסח שלך משפט אחד: = That happens in the first round. I added one sentence to your prompt:
+מריצים שוב. איך יצא עכשיו? = Run it again. How did it come out now?
+המשפט הזה כבר בנוסח. מצרפים עוד דוגמה טובה אחת, ומריצים שוב. איך יצא עכשיו? = That sentence is already in the prompt. Attach one more good example and run it again. How did it come out now?
+ונחזור לשלב שלנו: = Now back to our step:
+הנה נוסח שיעזור לך כבר עכשיו: = Here is a prompt that can help you right now:
+אני איתך לאורך כל הדרך, צעד אחר צעד. מתחילים? = I'm with you all the way, step by step. Shall we start?
+על זה אין לי עדיין תשובה טובה. אני כן יכול לעזור לך להפוך משימה שחוזרת לכלי, צעד אחר צעד. = I don't have a good answer to that yet. I can help you turn a recurring task into a tool, step by step.
+למה לשים לב כשבונים כלי? = What should I watch for when building a tool?
+שלושה דברים: = Three things:
+מתחילים ממשימה אחת קטנה. = Start with one small task.
+מגדירים מראש איך נראית תוצאה טובה. = Define up front what a good result looks like.
+בודקים כל תוצאה לפני שהיא יוצאת. = Check every result before it goes out.
+מתאים לעבודה עם טקסט וקבצים. = is a good fit for working with text and files.
+מתאים כשאנשים אחרים שואלים והכלי עונה. = is a good fit when other people ask and the tool answers.
+נוסח טוב כולל תפקיד, משימה, כללים ודוגמה. אפשר לספר לי על המשימה, וננסח אותו יחד. = A good prompt includes a role, a task, rules and an example. Tell me about the task and we'll write it together.
+טוקן הוא יחידת טקסט קטנה שה-AI קורא וכותב. ככל שהטקסט ארוך יותר, הוא צורך יותר טוקנים. = A token is a small unit of text that AI reads and writes. The longer the text, the more tokens it uses.
+סיימת = You finished
+פרק אחד = one chapter
+שני פרקים = two chapters
+מתוך חמישה = out of five`.split('\n').forEach(l=>{const i=l.indexOf(' = ');if(i<0)return;const h=l.slice(0,i),e=l.slice(i+3).replace(/^_|_$/g,' ');DICT[h]=e;if(!(e in BACK))BACK[e]=h;
   if(/^[א-ת]+ [א-ת]+$/.test(h)&&/^[A-Z][a-z]+ [A-Z][a-z]+$/.test(e)){const a=h.split(' ')[0];if(!(a in DICT))DICT[a]=e.split(' ')[0]}});
 const HEB=/[\u0590-\u05FF]/;let EN=false;
 const RULES=[
+ [/^שלב (\d+) מתוך (\d+)$/,m=>`Step ${m[1]} of ${m[2]}`],
  [/^(\d+) דק'$/,m=>`${m[1]} min`],
  [/^תגובות \((\d+)\)$/,m=>`Comments (${m[1]})`],
  [/^להגיב ל(.+)$/,m=>`Reply to ${lex(m[1])}`],
@@ -1462,7 +1523,8 @@ const langObs=new MutationObserver(ms=>{for(const m of ms){if(m.type==='attribut
 const styleEl=$('style'),cssHe=styleEl.textContent;
 const mirror=c=>c.split('\n').map(l=>/^(\.logo img|\.slhead \.logo|\.logos|\.cn\{|\.cyc|\.orb|#stage)/.test(l)?l:l.replace(/\b(left|right)\b(?!:50%)/g,x=>x==='left'?'right':'left').replace(/translateX\((-?)(?=[1-9])/g,(m,s)=>`translateX(${s?'':'-'}`).replace(/circle at 0 0/g,'circle at 100% 0')).join('\n')+`
 .fx{transform:scaleX(-1)}.cn,.cm0{direction:ltr}.lane::before{content:"My course"}.ag b{text-align:left!important}
-.st .nm,.st.end .nm{font-size:15.5px}`;
+.st .nm,.st.end .nm{font-size:15.5px}
+.bigring div b{font-size:20px!important}.bigring div span{font-size:16px!important}`;
 function setLang(en){if(en===EN)return;EN=en;const d=document.documentElement;d.lang=en?'en':'he';d.dir=en?'ltr':'rtl';styleEl.textContent=en?mirror(cssHe):cssHe;
   if(en){trTree(document.body);langObs.observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:ATTRS})}
   else{langObs.disconnect();seenT.forEach(([h,e],n)=>{if(n.nodeValue===e)n.nodeValue=h});seenT.clear();
@@ -1531,6 +1593,10 @@ mscrim.onclick=e=>{if(e.target===mscrim)closeModal()};
 
 /* ---------- buddy (companion bot): every answer stays inside the chat ---------- */
 const BUD={
+ watch:{re:/לשים לב|להיזהר|טעויות|watch|pay attention|mistake|look out/i,a:'שלושה דברים:<ul class="bl"><li>מתחילים ממשימה אחת קטנה.</li><li>מגדירים מראש איך נראית תוצאה טובה.</li><li>בודקים כל תוצאה לפני שהיא יוצאת.</li></ul>'},
+ tool:{re:/איזה כלי|באיזה כלי|which tool|what tool/i,a:'<b>Copilot</b> מתאים לעבודה עם טקסט וקבצים.<br><b>Copilot Studio</b> מתאים כשאנשים אחרים שואלים והכלי עונה.'},
+ prm:{re:/פרומפט|לנסח|ניסוח|prompt/i,a:'נוסח טוב כולל תפקיד, משימה, כללים ודוגמה. אפשר לספר לי על המשימה, וננסח אותו יחד.'},
+ tok:{re:/טוקן|token/i,a:'טוקן הוא יחידת טקסט קטנה שה-AI קורא וכותב. ככל שהטקסט ארוך יותר, הוא צורך יותר טוקנים.'},
  hr:{q:'יש דוגמה ממשאבי אנוש?',re:/משאבי אנוש|דוגמ|\bhr\b|example/i,a:'עובדים שואלים שוב ושוב כמה ימי חופשה נשארו להם. מי ששואל עונה לכל אחד מחדש. Builder שואל: מה חוזר כאן, ואיך עונים על זה פעם אחת?'},
  sec:{q:'מותר להשתמש בנתוני עובדים?',re:/נתוני עובדים|אבטח|ביטחון|מותר|אסור|מידע אישי|employee data|security|allowed|personal data/i,a:'<div class="verdict v-warn">אפשר, אבל בזהירות</div>רק בכלים הארגוניים המאושרים, ועדיף עם נתונים אנונימיים. לא מזינים מידע אישי לכלי חיצוני.'},
  idea:{q:'יש לי רעיון. הוא מתאים?',re:/רעיון|לבנות|חוזרת|כל שבוע|כל חודש|כל יום|idea|build|every (week|month|day)/i},
@@ -1554,12 +1620,60 @@ function mountBuddy(root,greet,onClose){
   const topic=t=>(Object.entries(BUD).find(([,b])=>b.re.test(t))||[])[0];
   const askQ=pre=>bot((pre?pre+'<br><br>':'')+Q4[F.step],['כן','לא']);
   const start=()=>{flow({step:-1,q:{}});bot('בואי נבדוק יחד, כאן בצ\'אט. איזו משימה חוזרת אצלך שוב ושוב?',EX)};
+  /* personal assistant: after the check Boosty stays and walks through the build, one step at a time */
+  const AGAIN='לבדוק רעיון נוסף',HELPME='אני צריכה עזרה',LATER='אחר כך',GO='בוא נתחיל',RES='להמשיך מכאן';
+  let C=null;
+  const bl=a=>`<ul class="bl">${a.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`;
+  const fullPr=()=>[...C.P.prompt,...C.rules];
+  const prBox=()=>`<div class="bpr">${fullPr().map(x=>`<div>${esc(x)}</div>`).join('')}</div><div class="bacts"><button class="btn pri" data-a="copy">${I('copy')}<span>העתקת הנוסח</span></button></div>`;
+  const wire=d=>{const c=$('[data-a=copy]',d),s=$('[data-a=save]',d),P=C.P,pr=fullPr();
+    if(c)c.onclick=()=>{const t=document.createElement('textarea');t.value=pr.map(tr).join('\n');t.style.cssText='position:fixed;opacity:0';document.body.appendChild(t);t.select();const ok=document.execCommand('copy');t.remove();toast(ok?'הנוסח הועתק. אפשר להדביק אותו בכלי':'ההעתקה לא הצליחה. אפשר לסמן את הנוסח ולהעתיק')};
+    if(s)s.onclick=()=>savePlan(P,s);
+    /* a long answer is read from its start */
+    setTimeout(()=>{if(ms.scrollHeight-d.offsetTop+ms.offsetTop>ms.clientHeight)ms.scrollTop=d.getBoundingClientRect().top/SC-ms.getBoundingClientRect().top/SC+ms.scrollTop-6},0)};
+  const saveBtn=()=>`<div class="bacts"><button class="btn sec" data-a="save">${I('star')}<span>שמירה לתוצר שלי</span></button></div>`;
+  const RATE=['יצא טוב','חסרים פרטים','יצא ארוך מדי','הטון לא מתאים'];
+  const FIX={'חסרים פרטים':'אם חסר פרט, כתוב שהוא חסר. אל תנחש.','יצא ארוך מדי':'כתוב עד עשר שורות, ורק את מה שדורש פעולה.','הטון לא מתאים':'כתוב באותו טון של הדוגמה שצירפתי.'};
+  const CHIPS=[['יש לי דוגמאות',HELPME],['הכללים מתאימים לי','להוסיף כלל'],['הכלי פתוח',HELPME],['קיבלתי תוצאה',HELPME],RATE];
+  const AID=['אפשר להתחיל מדוגמה אחת. מחפשים במייל או בתיקייה תוצאה אחת שהיית שמחה לקבל שוב. אין כזו? כותבים אחת קצרה לבד.',
+   'כלל טוב מתחיל ממה שתמיד מתקנים ידנית. כתבי לי את זה במילים שלך, ואוסיף לרשימה.',
+   'אם הכלי לא נפתח, אולי חסרה לך הרשאה. דנה, השגרירה שלך, יכולה לבדוק את זה. בינתיים אפשר להמשיך איתי לנוסח.',
+   'מעתיקים את הנוסח עם הכפתור, מדביקים בכלי ושולחים. אם הכלי שואל שאלה, עונים לו כמו לעמית חדש.',
+   'משווים לתוצאה שהיית מכינה לבד. מה הכי בלט לך שלא במקום?'];
+  const stepMsg=()=>{const {P,k,rules}=C,K=P.K,X=K[6],T=TOOLS[K[5]];return `<div class="bst">שלב ${k+1} מתוך 6</div>`+[
+    ()=>`<b class="bv">אוספים דוגמאות</b>ככה נדע איך נראית תוצאה טובה.${bl([...X.ex,...(P.dig?[]:['מעבירים את המידע לקובץ דיגיטלי, כי כרגע הוא עוד לא כזה.'])])}`,
+    ()=>`<b class="bv">מגדירים את הכללים</b>ניסחתי לך כללים להתחלה:${bl(rules)}`,
+    ()=>`<b class="bv">פותחים את ${K[5]}</b>${bl(T.pick.filter(x=>!/בוסטי/.test(x)))}`,
+    ()=>`<b class="bv">בונים גרסה ראשונה</b>הכנתי לך נוסח פתיחה, עם הכללים שלך בפנים.${prBox()}<div class="bnx">${K[5]==='Copilot'?'מדביקים בשיחה חדשה, מצרפים דוגמה טובה אחת ומבקשים תוצאה.':'מדביקים בשדה ההוראות של הסוכן, מחברים את המסמכים המאושרים ושואלים שאלה אחת.'}</div>`,
+    ()=>`<b class="bv">בודקים ומדייקים</b>מנסים על שלושה מקרים אמיתיים:${bl(X.tests)}<b>איך יצאה התוצאה?</b>`,
+    ()=>`<b class="bv">הכלי שלך עובד. כל הכבוד!</b>נותנים לעמית אחד לנסות, ואז מעלים למאגר הבילדרים. ניסחתי לך תיאור:<div class="bpr"><div><b>הצורך:</b> <span>${esc(P.idea)}</span></div><div><b>מה נבנה:</b> <span>${K[1]}</span></div></div>${saveBtn()}`][k]()};
+  const stepNow=()=>{const last=C.k>4;bot(stepMsg(),last?[AGAIN]:CHIPS[C.k],d=>{wire(d);if(last)C=null})};
+  const coach=t=>{const k=C.k;
+    if(C.on===0){if(t===LATER||/^(לא|אחר כך|later|no\b|not now)/i.test(t)){C.on=2;bot('אין בעיה, שמרתי את המקום. כשנוח לך, ממשיכים מכאן.',[RES]);return}
+      if(t===GO||/^(כן|בוא|קדימה|יאללה|מתחילים|yes|ok|start|let|sure|go)/i.test(t)){C.on=1;stepNow();return}
+      const q=topic(t);bot((q&&BUD[q].a?BUD[q].a+'<br><br>':'')+'מתחילים לבנות יחד?',[GO,LATER]);return}
+    if(C.add){C.add=false;C.rules.push(t);bot(`הוספתי. אלה הכללים שלך:${bl(C.rules)}`,CHIPS[1],wire);return}
+    if(t==='להוסיף כלל'||(k===1&&/להוסיף|לשנות|add|change/i.test(t))){C.add=true;bot('איזה כלל חשוב לך? כתבי לי במשפט אחד.');return}
+    if(/^(אחר כך|לעצור|עצור|הפסקה|later|stop|pause)/i.test(t)){C.on=2;bot('אין בעיה, שמרתי את המקום. כשנוח לך, ממשיכים מכאן.',[RES]);return}
+    if(k===4){const f=FIX[t]||(/חסר|missing/i.test(t)?FIX['חסרים פרטים']:/ארוך|long/i.test(t)?FIX['יצא ארוך מדי']:/טון|סגנון|tone|style/i.test(t)?FIX['הטון לא מתאים']:'');
+      if(f){const nw=!C.rules.includes(f);if(nw)C.rules.push(f);
+        bot(nw?`זה קורה בסבב הראשון. הוספתי לנוסח שלך משפט אחד:<div class="bpr"><div>${f}</div></div><div class="bacts"><button class="btn pri" data-a="copy">${I('copy')}<span>העתקת הנוסח</span></button></div><b>מריצים שוב. איך יצא עכשיו?</b>`:'המשפט הזה כבר בנוסח. מצרפים עוד דוגמה טובה אחת, ומריצים שוב. איך יצא עכשיו?',RATE,wire);return}}
+    if(t!==HELPME&&/^(יש לי|סיימתי|מוכן|הבא|קדימה|כן|מתאים|הכללים מתאימים|אפשר להמשיך|הכלי פתוח|פתחתי|קיבלתי|יצא טוב|עובד|מעולה|done|next|ready|yes|ok|works|good|great|i have|it works)/i.test(t)){C.k++;stepNow();return}
+    const q=topic(t);
+    if(t!==HELPME&&q&&BUD[q].a){bot(BUD[q].a+'<br><br>ונחזור לשלב שלנו:',CHIPS[k]);return}
+    if(k===1)C.add=true;
+    bot(AID[k],k===4?RATE:k===1?null:[CHIPS[k][0]])};
   const finish=()=>{const P=makePlan(F.idea,F.q),K=P.K;flow(null);
-    bot(`<b class="bv">${P.v[0]}</b>${P.v[1]}${P.lvl?`<ul class="bk"><li><b>מה בונים:</b> ${K[1]}</li><li><b>מה נכנס:</b> ${K[3][0]}</li><li><b>מה קבוע:</b> ${K[3][1]}</li><li><b>מה יוצא:</b> ${K[3][2]}</li><li><b>באיזה כלי:</b> ${K[5]}</li></ul><b>הצעד הראשון:</b> ${K[4]}<div class="bacts"><button class="btn pri" data-a="pdf">${I('down')}הורדת התוכנית</button><button class="btn sec" data-a="save">${I('star')}<span>שמירה לתוצר שלי</span></button></div>`:''}`,['לבדוק רעיון נוסף'],d=>{if(P.lvl){$('[data-a=pdf]',d).onclick=()=>planPdf(P);const s=$('[data-a=save]',d);s.onclick=()=>savePlan(P,s)}})};
-  const answer=t=>{const k=topic(t);if(k==='idea'){start();return}
-    bot(k?BUD[k].a:'שאלה טובה. בגרסה המלאה אענה לפי תוכן הקורס והנחיות ביטחון המידע של אמדוקס.')};
+    if(!P.lvl){C={P,k:0,on:3,rules:[]};bot(`<b class="bv">${P.v[0]}</b>${P.v[1]}<br><br>הנה נוסח שיעזור לך כבר עכשיו:${prBox()}`,[AGAIN],d=>{wire(d);C=null});return}
+    C={P,k:0,on:0,rules:[...K[6].rules]};
+    bot(`<b class="bv">${P.v[0]}</b>${P.v[1]}<ul class="bk"><li><b>מה בונים:</b> ${K[1]}</li><li><b>באיזה כלי:</b> ${K[5]}</li></ul>אני איתך לאורך כל הדרך, צעד אחר צעד. מתחילים?${saveBtn()}`,[GO,LATER],wire)};
+  const answer=t=>{if(C&&C.on===2&&(t===RES||/^(להמשיך|נמשיך|ממשיכים|continue|resume)/i.test(t))){C.on=1;stepNow();return}
+    const k=topic(t);if(k==='idea'){C=null;start();return}
+    if(k)bot(BUD[k].a,k==='watch'||k==='tool'||k==='prm'?['יש לי רעיון. הוא מתאים?']:null);
+    else bot('על זה אין לי עדיין תשובה טובה. אני כן יכול לעזור לך להפוך משימה שחוזרת לכלי, צעד אחר צעד.',['יש לי רעיון. הוא מתאים?','למה לשים לב כשבונים כלי?'])};
   const send=(t,chip)=>{if(busy)return false;clearQr();say(esc(t),'u');inp.focus({preventScroll:true});
-    if(chip&&t==='לבדוק רעיון נוסף'){start();return true}
+    if(chip&&t===AGAIN){C=null;start();return true}
+    if(!F&&C&&C.on<2){coach(t);return true}
     if(!F){answer(t);return true}
     if(F.step<0){if(t.length<4){bot('אפשר לפרט קצת? למשל: לסכם את הפגישה השבועית.',EX);return true}F.idea=t.replace(/[.!]+$/,'');F.step=0;askQ('מעולה. עכשיו ארבע שאלות קצרות.');return true}
     const y=/^(כן|בטח|ברור|נכון|לגמרי|בהחלט|yes|yep|sure|of course)/i.test(t)?1:/^(לא|אין|ממש לא|עדיין|no\b|nope|not )/i.test(t)?0:-1;
@@ -1599,7 +1713,7 @@ function drawJourney(){$('#stations').innerHTML=`<div class="track"><i id="sprog
  <button class="st end done" data-go="1"><span class="node">${I('check')}</span><span class="nm">מפגש חשיפה והתנסות</span></button>
  <div class="lane">${CH.map((c,k)=>`<button class="st ${c[2]}" ${c[2]==='todo'?'data-toast="הפרק ייפתח בהמשך הקורס"':c[2]==='now'?'data-enter':'data-u="'+(k?MS:UNITS[0].items[0][0])+'"'}><span class="node">${I(c[0])}</span><span class="nm">${c[1]}</span></button>`).join('')}</div>
  <button class="st end" data-toast="כאן יישמר התוצר שלך. בונים אותו בפרק מיינדסט של בילדרים"><span class="node">${I('star')}</span><span class="nm">התוצר שלי</span></button>`;
-$('#detail').innerHTML=`<div class="dwrap"><h2>הקורס שלי</h2><div class="cprog"><div class="bigring" style="--p:${FIN?40:20}%"><div><b dir="ltr">${FIN?2:1}/5</b><span>פרקים</span></div></div><div class="nextu"><span>היחידה הבאה שלך</span><div class="nextbox">${I(curUnit()[2])}<div><b>${curUnit()[0]}</b><span>${curUnit()[3]} דק'</span></div></div><button class="btn pri big" data-enter>להמשיך ללמוד ${I('arrow')}</button></div></div></div>`;if(SAVED)markSaved()}
+$('#detail').innerHTML=`<div class="dwrap"><h2>הקורס שלי</h2><div class="cprog"><div class="bigring" style="--p:${FIN?40:20}%"><div><span>סיימת</span><b>${FIN?'שני פרקים':'פרק אחד'}</b><span>מתוך חמישה</span></div></div><div class="nextu"><span>היחידה הבאה שלך</span><div class="nextbox">${I(curUnit()[2])}<div><b>${curUnit()[0]}</b><span>${curUnit()[3]} דק'</span></div></div><button class="btn pri big" data-enter>להמשיך ללמוד ${I('arrow')}</button></div></div></div>`;if(SAVED)markSaved()}
 function setTrack(){const t=$('.track').getBoundingClientRect(),n=$('#stations .now .node').getBoundingClientRect();$('#sprog').style.width=Math.max((EN?n.left+n.width/2-t.left:t.right-(n.left+n.width/2))/SC,0)+'px'}
 function animateJourney(){$('#sprog').style.transition='none';$('#sprog').style.width=0;setTimeout(()=>{$('#sprog').style.transition='';setTrack()},450)}
 
