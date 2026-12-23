@@ -657,6 +657,8 @@ input,textarea{font-family:inherit;font-size:inherit;color:inherit}
 .ddm button{padding:10px 14px;border-radius:10px;font-size:17px;text-align:right;white-space:nowrap}.ddm button:hover{background:var(--bg)}.ddm button.on{background:#F1EEF8;font-weight:700}
 .hrow p{margin-right:auto}
 .projector{flex-direction:column;gap:22px}.projector .slide{height:690px;flex:none}.next1{font-size:20px;padding:15px 38px}
+/* starter questions leave once a conversation is on */
+.buddy.chatted .sugg{display:none}
 .nextu .btn.pri .i{color:#fff!important}
 .news .close:hover{background:rgba(255,255,255,.2);color:#fff}
 .opt.dim:disabled{opacity:.5}.opt:disabled{cursor:default}
@@ -1543,7 +1545,7 @@ function mountBuddy(root,greet,onClose){
   $$('.bx,.binput button',root).forEach(b=>b.classList.add('i'));
   const ms=$('.bmsgs',root),inp=$('form input',root);let F=null,busy=false;
   const down=()=>{ms.scrollTop=ms.scrollHeight};
-  const say=(h,w='b')=>{const d=document.createElement('div');d.className='bm '+w;d.innerHTML=h;ms.appendChild(d);down();return d};
+  const say=(h,w='b')=>{const d=document.createElement('div');d.className='bm '+w;d.innerHTML=h;ms.appendChild(d);if(w==='u')root.classList.add('chatted');down();return d};
   const flow=f=>{F=f;root.classList.toggle('talking',!!f)};
   const grow=()=>{root.classList.add('big');setTimeout(down,60)};
   const clearQr=()=>$$('.qr',ms).forEach(q=>q.remove());
