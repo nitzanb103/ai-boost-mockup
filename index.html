@@ -812,6 +812,10 @@ input,textarea{font-family:inherit;font-size:inherit;color:inherit}
 .zst>.zhd{animation:none}.zhd>div{animation:rise .55s ease both}.zhd img{animation:rise .55s ease .1s both}
 .story .zflow .zcd b{font-size:32px;margin-top:0}.story .zflow .zcd b::after{content:"";display:block;width:56px;height:4px;border-radius:4px;background:var(--m);margin:12px 0 14px}
 .zst.zend>[data-m]{margin-bottom:36px}
+/* opening of the build: four steps at a glance */
+.s5body.intro .bsteps,.s5body.intro .uf{display:none!important}
+.bintro{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}.bintro .mascot{line-height:0;margin-bottom:18px}.bintro h2{font-size:42px;line-height:1.2;letter-spacing:-.5px;margin:0}.bintro p{font-size:22px;margin:10px 0 0}
+.bintro ol{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:18px;width:100%;max-width:1240px;margin:36px 0;padding:0}.bintro li{background:#F6F5F9;border-radius:20px;padding:24px 20px;font-size:19px;line-height:1.4}.bintro li i{display:grid;place-items:center;width:46px;height:46px;margin:0 auto 12px;border-radius:50%;background:var(--navy);color:#fff;font-style:normal;font-size:21px;font-weight:700}.bintro li b{display:block;font-size:24px;margin-bottom:4px}
 </style>
 </head>
 <body>
@@ -1860,6 +1864,13 @@ AI לסיכום רבעון, 8 דק' = AI for quarterly summaries, 8 min
 יותר עובדים מתחילים ללמוד, כי קל לבחור. = More employees start learning, because choosing is easy.
 ההמלצה מבוססת על שלוש תשובות בלבד. שיחת פיתוח עם המנהל נשארת חשובה. = The recommendation is based on only three answers. A development talk with the manager still matters.
 על הפרויקט = About the project
+בונים כלי משלך, בארבעה שלבים = Build your own tool in four steps
+לא צריך לדעת לתכנת. מתחילים ממשימה אחת מהעבודה שלך. = No coding needed. Start with one task from your own work.
+בוחרים משימה אחת שתקל עלייך = Pick one task that would make your work easier
+קובעים כללים ובוחרים כלי = Set the rules and choose a tool
+בונים עם בוסטי, צעד אחרי צעד = Build with Boosty, step by step
+בודקים ומשתפים במאגר = Check it and share it in the Hub
+היי נועה, אני כאן איתך לאורך כל הדרך. לוחצים על "בואו נתחיל", ומתחילים מהתכנון. = Hi Noa, I'm with you all the way. Click "Let's begin" and we'll start with the plan.
 דנה שרון = Dana Sharon
 איך גורמים לו להפנות לעמוד הנכון? = How do you get it to point to the right page?
 לבדוק חוזי ספקים = Check supplier contracts
@@ -2703,7 +2714,7 @@ const BQA=[
  [/דביק|להעתיק|מעתיק|paste|copy/i,'לוחצים על "העתקת הפרומפט", עוברים לחלון של הכלי, לוחצים פעם אחת בתוך התיבה ומקישים Ctrl+V. הטקסט יופיע שם.'],
  [/קובץ|קבצים|לצרף|חומר|מסמך|\bfiles?\b|attach/i,'כדאי להתחיל מקובץ אחד שמותר לשתף, בלי שמות ופרטים מזהים. דוגמה אחת טובה עוזרת יותר מהרבה קבצים.'],
  [/לא טוב|לא מדויק|שגיאה|לא עובד|תוצאה|לא יצא|wrong|error|not working|result|not good/i,'זה קורה כמעט תמיד בסבב הראשון. כותבים לכלי במשפט אחד מה לא התאים, למשל: "קצר יותר, ורק משימות". ואז מנסים שוב.']];
-const freshB=()=>({s:0,max:0,idea:'',k:-1,who:-1,win:-1,whoT:'',winT:'',rules:[],ed:-1,f:{},tool:'',g:0,t:[0,0,0],sec:[0,0,0],said:-1});
+const freshB=()=>({begun:0,s:0,max:0,idea:'',k:-1,who:-1,win:-1,whoT:'',winT:'',rules:[],ed:-1,f:{},tool:'',g:0,t:[0,0,0],sec:[0,0,0],said:-1});
 const BL=freshB(),s5=$('#s5body'),BD=$('#buddyBuild'),BSIDE=BD.parentElement;let bFull=false;
 const BEX='אפשר דוגמה?',BWHY='למה זה חשוב?';
 const bWire=d=>{const c=$('.bcpy',d);if(c)c.onclick=()=>bCopy(c.dataset.r?tr(c.dataset.r):bText(),c.dataset.r?'הכלל הועתק. עכשיו מדביקים אותו בכלי':'הפרומפט הועתק. עכשיו מדביקים אותו בכלי')};
@@ -2741,9 +2752,9 @@ const bPlan=()=>{const o=BTOOL.find(x=>x[0]===BL.tool);return {idea:bVal('task')
   {t:'צעדי הבנייה',g:'חמישה צעדים, מפתיחת הכלי ועד התוצאה הראשונה.',d:BGUIDE[BL.tool].s.map(s=>tr(s[0])+': '+tr(s[1]))},
   {t:'לפני הפרסום',g:'מתנסים בכלי, ובודקים שהמידע מוגן.',d:[...KIND[BL.k][6].tests,...BSEC]}]}};
 function bCopy(s,m){const t=document.createElement('textarea');t.value=s;t.style.cssText='position:fixed;opacity:0';document.body.appendChild(t);t.select();const ok=document.execCommand('copy');t.remove();toast(ok?m:'ההעתקה לא הצליחה. אפשר לסמן את הנוסח ולהעתיק')}
-function bGo(s){BL.s=s;BL.ed=-1;s5.classList.remove('b-open');BL.max=Math.max(BL.max,s);drawBuild();$('#bubody').scrollTop=0}
-function bFoot(ok,msg,label='המשך'){$('#bfoot').innerHTML=(BL.s?'<button class="btn sec" id="bBack">חזרה</button>':'<span></span>')+`<button class="btn pri big ${ok?'':'wait'}" id="bNext">${label} ${I('arrow')}</button>`;
-  if(BL.s)$('#bBack').onclick=()=>bGo(BL.s-1);$('#bNext').onclick=()=>ok?bGo(BL.s+1):toast(msg)}
+function bGo(s){if(!BL.begun&&BL.said<0)sayB.clear();BL.begun=1;BL.s=s;BL.ed=-1;s5.classList.remove('b-open');BL.max=Math.max(BL.max,s);drawBuild();$('#bubody').scrollTop=0}
+function bFoot(ok,msg,label='המשך'){$('#bfoot').innerHTML=(BL.s?'<button class="btn sec" id="bBack">חזרה</button>':'<button class="btn sec" id="bIn">חזרה</button>')+`<button class="btn pri big ${ok?'':'wait'}" id="bNext">${label} ${I('arrow')}</button>`;
+  if(BL.s)$('#bBack').onclick=()=>bGo(BL.s-1);else $('#bIn').onclick=()=>{BL.begun=0;drawBuild()};$('#bNext').onclick=()=>ok?bGo(BL.s+1):toast(msg)}
 /* simple drawing of the tool's screen, with the area of the current step marked */
 const bSketch=(G,g)=>{const z=(k,h)=>`<div class="z z-${BZ[k]} ${g===k?'hl':''}">${h}</div>`;
   return `<div class="sk ${G.form?'form':''}" aria-hidden="true">${z(0,`<i></i><i></i><i></i><b>${BL.tool}</b><span class="av"></span>`)}<div class="skw"><div class="sks">${z(1,`${svg('plus')}<span>${G.l[0]}</span>`)}<em></em><em></em><em></em></div><div class="skm">${G.form?'':'<div class="sktx"><em></em><em></em><em></em></div>'}${z(2,`<span>${G.l[1]}</span>${G.form?'<em></em><em></em>':''}`)}<div class="skr">${z(3,`${svg(G.form?'file':'plus')}<span>${G.l[2]}</span>`)}${z(4,`${svg('send')}<span>${G.l[3]}</span>`)}</div></div></div></div><div class="bnote">איור להמחשה. המסך שלך יכול להיראות קצת אחרת.</div>`};
@@ -2780,7 +2791,11 @@ const BR=[
   $$('.ck2 input',b).forEach(x=>x.onchange=()=>{BL[x.dataset.f][x.dataset.k]=+x.checked;x.parentElement.classList.toggle('on',x.checked);up()});
   $('#bHelp').onclick=()=>s5.classList.add('b-open');up()},
 ];
-function drawBuild(still){if(BL.s)bKind();const b=$('#bubody'),st=SOF[BL.s],full=BL.s===5;
+const BIN=['בוחרים משימה אחת שתקל עלייך','קובעים כללים ובוחרים כלי','בונים עם בוסטי, צעד אחרי צעד','בודקים ומשתפים במאגר'];
+function bIntro(){if(BD.parentElement!==BSIDE)BSIDE.appendChild(BD);s5.classList.remove('full','b-open');
+  $('#bubody').innerHTML=`<div class="bintro"><span class="mascot">${mascot(112)}</span><h2>בונים כלי משלך, בארבעה שלבים</h2><p>לא צריך לדעת לתכנת. מתחילים ממשימה אחת מהעבודה שלך.</p><ol>${BST.map((x,k)=>`<li><i>${k+1}</i><b>${x}</b><span>${BIN[k]}</span></li>`).join('')}</ol><button class="btn pri big" id="bStart">בואו נתחיל ${I('arrow')}</button></div>`;
+  if(BL.said<0)sayB.tip('היי נועה, אני כאן איתך לאורך כל הדרך. לוחצים על "בואו נתחיל", ומתחילים מהתכנון.',[]);$('#bfoot').innerHTML='';$('#bStart').onclick=()=>bGo(BL.s)}
+function drawBuild(still){s5.classList.toggle('intro',!BL.begun);if(!BL.begun){bIntro();return}if(BL.s)bKind();const b=$('#bubody'),st=SOF[BL.s],full=BL.s===5;
   /* Boosty moves between the side panel and the middle of the screen, so he goes home before the screen is redrawn */
   if(BD.parentElement!==BSIDE)BSIDE.appendChild(BD);
   if(full!==bFull||full){bFull=full;sayB.clear();BL.said=-1}
