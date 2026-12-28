@@ -2765,7 +2765,7 @@ function bTalk(t,chip){
   if(BL.s<5&&t===BWHY)return [BTIP[BL.s][2],[BEX]];
   return null}
 const sayB=mountBuddy(BD,'',()=>s5.classList.remove('b-open'),bTalk);
-$('#fabBuild').onclick=()=>s5.classList.add('b-open');
+$('#fabBuild').onclick=()=>s5.classList.add('b-open');s5.classList.add('b-open');
 function bKind(){const k=KIND.findIndex(x=>x[0].test(BL.idea));if(k!==BL.k)Object.assign(BL,{k,rules:[...KIND[k][6].rules],ed:-1,f:{},tool:KIND[k][5],g:0,t:[0,0,0]});return KIND[k]}
 const bPick=(a,f)=>BL[f]===3?BL[f+'T'].trim():BL[f]<0?'':a[BL[f]][1];
 /* the prompt: [title in the prompt, key, what is already known, hint for an empty field, title on screen] */
@@ -2780,7 +2780,7 @@ const bPlan=()=>{const o=BTOOL.find(x=>x[0]===BL.tool);return {idea:bVal('task')
   {t:'צעדי הבנייה',g:'חמישה צעדים, מפתיחת הכלי ועד התוצאה הראשונה.',d:BGUIDE[BL.tool].s.map(s=>tr(s[0])+': '+tr(s[1]))},
   {t:'לפני הפרסום',g:'מתנסים בכלי, ובודקים שהמידע מוגן.',d:[...KIND[BL.k][6].tests,...BSEC]}]}};
 function bCopy(s,m){const t=document.createElement('textarea');t.value=s;t.style.cssText='position:fixed;opacity:0';document.body.appendChild(t);t.select();const ok=document.execCommand('copy');t.remove();toast(ok?m:'ההעתקה לא הצליחה. אפשר לסמן את הנוסח ולהעתיק')}
-function bGo(s){if(!BL.begun&&BL.said<0)sayB.clear();BL.begun=1;BL.s=s;BL.ed=-1;s5.classList.remove('b-open');BL.max=Math.max(BL.max,s);drawBuild();$('#bubody').scrollTop=0}
+function bGo(s){if(!BL.begun&&BL.said<0)sayB.clear();BL.begun=1;BL.s=s;BL.ed=-1;BL.max=Math.max(BL.max,s);drawBuild();$('#bubody').scrollTop=0}
 function bFoot(ok,msg,label='המשך'){$('#bfoot').innerHTML=(BL.s?'<button class="btn sec" id="bBack">חזרה</button>':'<button class="btn sec" id="bIn">חזרה</button>')+`<button class="btn pri big ${ok?'':'wait'}" id="bNext">${label} ${I('arrow')}</button>`;
   if(BL.s)$('#bBack').onclick=()=>bGo(BL.s-1);else $('#bIn').onclick=()=>{BL.begun=0;drawBuild()};$('#bNext').onclick=()=>ok?bGo(BL.s+1):toast(msg)}
 /* simple drawing of the tool's screen, with the area of the current step marked */
@@ -2820,7 +2820,7 @@ const BR=[
   $('#bHelp').onclick=()=>s5.classList.add('b-open');up()},
 ];
 const BIN=['בוחרים משימה אחת שתקל עלייך','קובעים כללים ובוחרים כלי','בונים עם בוסטי, צעד אחרי צעד','בודקים ומשתפים במאגר'];
-function bIntro(){if(BD.parentElement!==BSIDE)BSIDE.appendChild(BD);s5.classList.remove('full','b-open');
+function bIntro(){if(BD.parentElement!==BSIDE)BSIDE.appendChild(BD);s5.classList.remove('full');
   $('#bubody').innerHTML=`<div class="bintro"><span class="mascot">${mascot(112)}</span><h2>בונים כלי משלך, בארבעה שלבים</h2><p>לא צריך לדעת לתכנת. מתחילים ממשימה אחת מהעבודה שלך.</p><ol>${BST.map((x,k)=>`<li><i>${k+1}</i><b>${x}</b><span>${BIN[k]}</span></li>`).join('')}</ol><button class="btn pri big" id="bStart">בואו נתחיל ${I('arrow')}</button></div>`;
   if(BL.said<0)sayB.tip('היי נועה, אני כאן איתך לאורך כל הדרך. לוחצים על "בואו נתחיל", ומתחילים מהתכנון.',[]);$('#bfoot').innerHTML='';$('#bStart').onclick=()=>bGo(BL.s)}
 function drawBuild(still){s5.classList.toggle('intro',!BL.begun);if(!BL.begun){bIntro();return}if(BL.s)bKind();const b=$('#bubody'),st=SOF[BL.s],full=BL.s===5;
@@ -2831,7 +2831,7 @@ function drawBuild(still){s5.classList.toggle('intro',!BL.begun);if(!BL.begun){b
   $('#bsteps').innerHTML=BST.map((x,k)=>{const d=k<st,n=SOF.filter((z,i)=>z===k).length,f=SOF.indexOf(k);return `<button class="${d?'done':k===st?'on':''}" data-k="${f}" ${f>BL.max?'disabled':''}><span>${d?svg('check'):k+1}</span><b>${x}</b><i class="sd">${k===st&&!d&&n>1?Array.from({length:n},(z,i)=>`<u class="${f+i<=BL.s?'on':''}"></u>`).join(''):''}</i></button>`}).join('');
   $$('#bsteps button').forEach(x=>x.onclick=()=>bGo(+x.dataset.k));
   if(full){BL.g=0;bWire(sayB.tip(bStep()));sayB.bot(BHERE,bChips());return}
-  if(BL.said!==BL.s&&(BL.s>BL.said||BL.s===0)){BL.said=BL.s;sayB.tip(BTIP[BL.s][0],BL.s<5?[BEX,BWHY]:BL.s===7?Object.keys(BFIX):[])}}
+  if(BL.said!==BL.s){BL.said=BL.s;sayB.tip(BTIP[BL.s][0],BL.s<5?[BEX,BWHY]:BL.s===7?Object.keys(BFIX):[])}}
 async function planPages(P){try{await Promise.all([400,600,700].map(w=>document.fonts.load(`${w} 20px Rubik`,'א')))}catch(e){}
   const W=1240,H=1754,S=1.5,M=96,R=W-M,IN=R-84,IW=IN-M,pages=[],INK='#1E1B33',NAVY='#24213F',SOFT='#F4F2F8',PINK='#B8005F';let x,y;
   const gr=(a,b,c,d)=>{const g=x.createLinearGradient(a,b,c,d);g.addColorStop(0,'#FDB813');g.addColorStop(.45,'#F4743B');g.addColorStop(1,'#E6007E');return g};
