@@ -816,6 +816,7 @@ input,textarea{font-family:inherit;font-size:inherit;color:inherit}
 .s5body.intro .bsteps,.s5body.intro .uf{display:none!important}
 .bintro{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}.bintro .mascot{line-height:0;margin-bottom:18px}.bintro h2{font-size:42px;line-height:1.2;letter-spacing:-.5px;margin:0}.bintro p{font-size:22px;margin:10px 0 0}
 .bintro ol{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:18px;width:100%;max-width:1240px;margin:36px 0;padding:0}.bintro li{background:#F6F5F9;border-radius:20px;padding:24px 20px;font-size:19px;line-height:1.4}.bintro li i{display:grid;place-items:center;width:46px;height:46px;margin:0 auto 12px;border-radius:50%;background:var(--navy);color:#fff;font-style:normal;font-size:21px;font-weight:700}.bintro li b{display:block;font-size:24px;margin-bottom:4px}
+.buddy.sec .sugg{display:none}
 </style>
 </head>
 <body>
@@ -1864,6 +1865,16 @@ AI לסיכום רבעון, 8 דק' = AI for quarterly summaries, 8 min
 יותר עובדים מתחילים ללמוד, כי קל לבחור. = More employees start learning, because choosing is easy.
 ההמלצה מבוססת על שלוש תשובות בלבד. שיחת פיתוח עם המנהל נשארת חשובה. = The recommendation is based on only three answers. A development talk with the manager still matters.
 על הפרויקט = About the project
+היי נועה, לא בטוחה מה מותר ומה אסור? אפשר לשאול אותי, ואעזור לך לבדוק לפני שמשתפים. = Hi Noa, not sure what's allowed and what isn't? Ask me, and I'll help you check before you share.
+מותר להעלות חוזה ספק? = Can I upload a supplier contract?
+כן, אבל רק לכלי מאושר = Yes, but only to an approved tool
+למשל Copilot, עם החשבון של העבודה. לכלי חיצוני לא מעלים חוזים חסויים. = For example Copilot, with your work account. Never upload confidential contracts to an outside tool.
+מה זה נתונים אנונימיים? = What is anonymous data?
+נתונים שאי אפשר להבין מהם במי מדובר. מוחקים שמות, מספרים מזהים וכתובות, וכותבים תיאור כללי במקומם. למשל: "ספק א". = Data that doesn't reveal who it is about. Remove names, ID numbers and addresses, and write a general description instead. For example: "Supplier A".
+אפשר לשתף כלי שבניתי? = Can I share a tool I built?
+בתוך הארגון, כן = Inside the company, yes
+קודם בודקים אותו, ומוודאים שאין בו מידע רגיש. לשיתוף מחוץ לארגון צריך אישור. = Check it first and make sure it holds no sensitive information. Sharing outside the company needs approval.
+כלל פשוט: עובדים רק בכלים המאושרים, ובלי פרטים מזהים. עדיין יש ספק? שואלים את דנה, השגרירה שלך, לפני שמעלים. = A simple rule: work only in approved tools, with no identifying details. Still in doubt? Ask Dana, your ambassador, before you upload.
 בונים כלי משלך, בארבעה שלבים = Build your own tool in four steps
 לא צריך לדעת לתכנת. מתחילים ממשימה אחת מהעבודה שלך. = No coding needed. Start with one task from your own work.
 בוחרים משימה אחת שתקל עלייך = Pick one task that would make your work easier
@@ -2361,8 +2372,18 @@ function mountBuddy(root,greet,onClose,ctx){
 const s2=$('#s2body');
 const sayCourse=mountBuddy($('#buddyCourse'),'היי נועה, אני כאן כדי להתאמן איתך. אפשר להראות לי מה בנית, ונשפר אותו יחד.',()=>s2.classList.remove('b-open'));
 $('#buddyFab').onclick=()=>s2.classList.add('b-open');
-mountBuddy($('#buddyPop'),'היי נועה, אני בוסטי, המלווה והמאמן האישי שלך. אפשר להתאמן איתי, לקבל משוב על מה שבנית ולשפר אותו יחד.',()=>$('#buddyPop').classList.remove('open'));
-$('#openBuddy').onclick=()=>$('#buddyPop').classList.add('open');
+/* opened from the information-security guidelines, Boosty starts with what is allowed; from anywhere else he greets as usual */
+const SECQ={'מותר להעלות חוזה ספק?':'<div class="verdict v-warn">כן, אבל רק לכלי מאושר</div>למשל Copilot, עם החשבון של העבודה. לכלי חיצוני לא מעלים חוזים חסויים.',
+ 'מה זה נתונים אנונימיים?':'נתונים שאי אפשר להבין מהם במי מדובר. מוחקים שמות, מספרים מזהים וכתובות, וכותבים תיאור כללי במקומם. למשל: "ספק א".',
+ 'אפשר לשתף כלי שבניתי?':'<div class="verdict v-warn">בתוך הארגון, כן</div>קודם בודקים אותו, ומוודאים שאין בו מידע רגיש. לשיתוף מחוץ לארגון צריך אישור.'};
+let secOn=false;const secLeft=q=>Object.keys(SECQ).filter(k=>k!==q);
+function secCtx(t,chip){if(!secOn)return;if(SECQ[t])return [SECQ[t],secLeft(t)];
+  if(!chip&&!Object.values(BUD).some(b=>b.re.test(t)))return ['כלל פשוט: עובדים רק בכלים המאושרים, ובלי פרטים מזהים. עדיין יש ספק? שואלים את דנה, השגרירה שלך, לפני שמעלים.',Object.keys(SECQ)]}
+function openPop(sec){const p=$('#buddyPop');if(sec!==secOn||(sec&&!p.classList.contains('chatted'))){secOn=sec;p.classList.toggle('sec',sec);p.classList.remove('chatted');sayPop.clear();
+    sec?sayPop.tip('היי נועה, לא בטוחה מה מותר ומה אסור? אפשר לשאול אותי, ואעזור לך לבדוק לפני שמשתפים.',Object.keys(SECQ)):sayPop.tip(POPHI,[])}
+  p.classList.add('open')}
+const POPHI='היי נועה, אני בוסטי, המלווה והמאמן האישי שלך. אפשר להתאמן איתי, לקבל משוב על מה שבנית ולשפר אותו יחד.',sayPop=mountBuddy($('#buddyPop'),POPHI,()=>$('#buddyPop').classList.remove('open'),secCtx);
+$('#openBuddy').onclick=()=>openPop(false);
 $$('[data-m]').forEach(m=>m.innerHTML=mascot(+m.dataset.m));
 /* the Tuesday post: the weekly newsletter */
 $('#postMore').onclick=()=>{const s=SOLS.find(x=>x.t==='אישור החזרי הוצאות');openModal(`<div class="nlh"><span>הניוזלטר השבועי של AI Boost</span><h3>הפוסט של שלישי</h3><em>יום שלישי, 22 בדצמבר 2026</em></div>
@@ -2377,7 +2398,7 @@ const li=(ic,a)=>a.map(t=>`<li>${I(ic)}${t}</li>`).join('');
 $('#toGuide').onclick=()=>{openModal(`<h3>הנחיות ביטחון מידע</h3>
   <div class="dolist do"><h4>מותר</h4><ul>${li('check',['לעבוד בכלים הארגוניים המאושרים','להשתמש בנתונים אנונימיים','לבדוק כל תוצר לפני שמשתפים'])}</ul></div>
   <div class="dolist dont"><h4>אסור</h4><ul>${li('no',['להזין מידע אישי לכלי שלא אושר','להעלות חוזים או דוחות חסויים לכלי חיצוני','לשתף תוצר מחוץ לארגון בלי אישור'])}</ul></div>
-  <div class="mfoot"><span></span><button class="btn pri" id="askBuddySec">לשאול את בוסטי</button></div>`);$('#askBuddySec').onclick=()=>{closeModal();$('#buddyPop').classList.add('open')}};
+  <div class="mfoot"><span></span><button class="btn pri" id="askBuddySec">לשאול את בוסטי</button></div>`);$('#askBuddySec').onclick=()=>{closeModal();openPop(true)}};
 
 /* ---------- 2 journey ---------- */
 let SAVED=null;
