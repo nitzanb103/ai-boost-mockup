@@ -824,6 +824,8 @@ input,textarea{font-family:inherit;font-size:inherit;color:inherit}
 /* in the round button: head above the rim, arms and lower body cut by the circle */
 .buddyfab{padding-top:16px}.buddyfab .mascot{position:relative;width:81px;height:81px;background:linear-gradient(#FFE3EF,#FFF0DC) padding-box,var(--gv) border-box}
 .buddyfab .zboo{position:absolute;left:-15px;top:-13px;width:105px!important;height:105px!important;clip-path:path('M0 0H105V61H0Z M15 50.5A37.5 37.5 0 0 1 90 50.5A37.5 37.5 0 0 1 15 50.5Z')}
+.bintro h2{font-size:52px}.bintro p{font-size:24px}
+.share{min-height:116px}
 </style>
 </head>
 <body>
@@ -834,7 +836,7 @@ input,textarea{font-family:inherit;font-size:inherit;color:inherit}
   <nav class="steps">
     <button class="step" data-go="0">פתיחה</button>
     <button class="step" data-go="0" data-tell="1">על הפרויקט</button>
-    <button class="step" data-go="1">מפגש חשיפה</button>
+    <button class="step" data-go="1">מפגש החשיפה</button>
     <button class="step" data-go="2">הקורס</button>
   </nav>
   <div class="pctl">
@@ -870,7 +872,7 @@ input,textarea{font-family:inherit;font-size:inherit;color:inherit}
       </div>
       <div class="zst">
         <div class="zey">האתגר</div>
-        <div class="znoa"><div class="zwho"><span class="znv">נ</span><b>נועה לוי</b><span class="ztx">עורכת דין, המחלקה המשפטית</span></div><div><h2>תכירו את נועה</h2><p>היא מצוינת בעבודה שלה. בכל שבוע מגיעים אליה חוזי ספקים, ובכל אחד היא בודקת ידנית את אותם סעיפים.</p><p>היא כבר מתייעצת עם AI. אבל לבנות כלי משלה?</p><blockquote>"זה לא בשבילי, אני עורכת דין, לא מתכנתת"</blockquote></div></div>
+        <div class="znoa"><div class="zwho"><span class="znv">נ</span><b>נועה לוי</b><span class="ztx">עורכת דין, המחלקה המשפטית</span></div><div><h2>הכירו את נועה</h2><p>היא מצוינת בעבודה שלה. בכל שבוע מגיעים אליה חוזי ספקים, ובכל אחד היא בודקת ידנית את אותם סעיפים.</p><p>היא כבר מתייעצת עם AI. אבל לבנות כלי משלה?</p><blockquote>"זה לא בשבילי, אני עורכת דין, לא מתכנתת"</blockquote></div></div>
         <div class="zgoal">איך הופכים מומחים בתחומם, בלי רקע טכנולוגי, <b>ממשתמשים ב-AI ליוצרים של פתרונות?</b></div>
       </div>
       <div class="zst">
@@ -1001,7 +1003,7 @@ input,textarea{font-family:inherit;font-size:inherit;color:inherit}
       <div class="me"><button class="lang" aria-label="English / עברית"><span data-i="globe"></span><b>English</b></button>נועה לוי<div class="avatar own">נ</div></div>
     </header>
     <div class="s4body">
-      <div class="share"><div class="mascot" data-m="92"></div><h1>בנית משהו שעובד? <span class="gt">הגיע הזמן לשתף אותו!</span></h1><button class="btn big" id="uploadBtn"><span data-i="plus"></span>העלאת הפתרון שלי</button></div>
+      <div class="share"><div class="mascot" data-m="78"></div><h1>בנית משהו שעובד? <span class="gt">הגיע הזמן לשתף אותו!</span></h1><button class="btn big" id="uploadBtn"><span data-i="plus"></span>העלאת הפתרון שלי</button></div>
       <div class="hrow"><h2>מאגר הבילדרים</h2><div class="seg" id="mine"><button class="on" data-v="0">כל הפתרונות</button><button data-v="1">הפתרונות שלי</button></div><p><b class="count">128</b> פתרונות</p></div>
       <div class="frow"><label class="search"><span data-i="search"></span><input id="q" placeholder="חיפוש פתרון או בונה" aria-label="חיפוש"></label><div class="dd"><button class="ddb" aria-expanded="false"><span>מחלקה:</span><b id="dval">הכול</b><span data-i="down2"></span></button><div class="ddm" id="dchips"><button data-f="all">הכול</button><button data-f="משאבי אנוש">משאבי אנוש</button><button data-f="משפטים">משפטים</button><button data-f="כספים">כספים</button><button data-f="למידה ופיתוח">למידה ופיתוח</button></div></div><div class="dd"><button class="ddb" aria-expanded="false"><span>כלי:</span><b id="tval">הכול</b><span data-i="down2"></span></button><div class="ddm" id="tchips"><button data-t="">הכול</button><button data-t="Copilot">Copilot</button><button data-t="Copilot Studio">Copilot Studio</button><button data-t="Power Automate">Power Automate</button><button data-t="Cursor">Cursor</button></div></div></div>
       <div class="sols" id="feed"></div>
@@ -2821,7 +2823,7 @@ const BR=[
 ];
 const BIN=['בוחרים משימה אחת שתקל עלייך','קובעים כללים ובוחרים כלי','בונים עם בוסטי, צעד אחרי צעד','בודקים ומשתפים במאגר'];
 function bIntro(){if(BD.parentElement!==BSIDE)BSIDE.appendChild(BD);s5.classList.remove('full');
-  $('#bubody').innerHTML=`<div class="bintro"><span class="mascot">${mascot(112)}</span><h2>בונים כלי משלך, בארבעה שלבים</h2><p>לא צריך לדעת לתכנת. מתחילים ממשימה אחת מהעבודה שלך.</p><ol>${BST.map((x,k)=>`<li><i>${k+1}</i><b>${x}</b><span>${BIN[k]}</span></li>`).join('')}</ol><button class="btn pri big" id="bStart">בואו נתחיל ${I('arrow')}</button></div>`;
+  $('#bubody').innerHTML=`<div class="bintro"><h2 class="gt">בונים כלי משלך, בארבעה שלבים</h2><p>לא צריך לדעת לתכנת. מתחילים ממשימה אחת מהעבודה שלך.</p><ol>${BST.map((x,k)=>`<li><i>${k+1}</i><b>${x}</b><span>${BIN[k]}</span></li>`).join('')}</ol><button class="btn pri big" id="bStart">בואו נתחיל ${I('arrow')}</button></div>`;
   if(BL.said<0)sayB.tip('היי נועה, אני כאן איתך לאורך כל הדרך. לוחצים על "בואו נתחיל", ומתחילים מהתכנון.',[]);$('#bfoot').innerHTML='';$('#bStart').onclick=()=>bGo(BL.s)}
 function drawBuild(still){s5.classList.toggle('intro',!BL.begun);if(!BL.begun){bIntro();return}if(BL.s)bKind();const b=$('#bubody'),st=SOF[BL.s],full=BL.s===5;
   /* Boosty moves between the side panel and the middle of the screen, so he goes home before the screen is redrawn */
