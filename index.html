@@ -1083,7 +1083,7 @@ input,textarea{font-family:inherit;font-size:inherit;color:inherit}
     <div class="gbody">
       <div class="gmain">
         <div class="card gpost" id="gInbox"></div>
-        <div class="card gcard"><div class="gmh"><span data-i="book"></span><h2>הלומדים שלי</h2></div><div class="grings" id="gRings"></div><div class="seg" id="gSeg"></div><div id="gLearn"></div></div>
+        <div class="card gcard"><div class="gmh"><span data-i="book"></span><h2>הלומדים במחלקה שלי</h2></div><div class="grings" id="gRings"></div><div class="seg" id="gSeg"></div><div id="gLearn"></div></div>
       </div>
       <aside class="s1side">
         <div class="card side-card gcomm">
@@ -1994,8 +1994,8 @@ AI לסיכום רבעון, 8 דק' = AI for quarterly summaries, 8 min
 על הפרויקט = About the project
 דשבורד שגרירים = Ambassador dashboard
 כל המחלקות = All departments
-פניות אליי = Questions for me
-הלומדים שלי = My learners
+פניות = Questions
+הלומדים במחלקה שלי = Learners in my department
 קהילת השגרירים = Our community
 המפגש החודשי = Monthly meeting
 מעבר לקהילת השגרירים בטימס = Opening the ambassadors community in Teams
@@ -3108,7 +3108,7 @@ const tall=t=>{t.style.height='auto';t.style.height=Math.min(t.scrollHeight,150)
 const post=(root,x,d)=>{const t=$('textarea',root),v=t.value.trim();if(!v){t.focus();return false}x.m.push({d,t:he(v),tm:now()});x.tm=now();return true};
 const low=root=>{const t=$('.gtalk',root);if(t)t.scrollTop=t.scrollHeight};
 function drawInbox(){const x=INB[inOpen],n=INB.filter(isNew).length;$('#gInbox').innerHTML=x?`<div class="gmh"><button class="gback" data-back aria-label="חזרה לפניות">${I('right')}</button>${av(x.who)}<h2>${x.who}</h2></div>${talk(x,true)}`
- :`<div class="gmh">${I('mail')}<h2>פניות אליי</h2>${n?`<em class="gnew">${n}</em>`:''}</div>
+ :`<div class="gmh">${I('mail')}<h2>פניות</h2>${n?`<em class="gnew">${n}</em>`:''}</div>
  <div class="gml">${INB.map((x,k)=>{const f=isNew(x),l=x.m.filter(m=>!m.d).pop();return `<button class="gmr ${f?'new':''}" data-msg="${k}">${av(x.who)}<div><b>${x.who}</b><span>${l.t===x.q?x.s:esc(l.t)}</span></div><time>${x.tm}</time></button>`}).join('')}</div>`;low($('#gInbox'))}
 const pct=(L,f)=>Math.round(L.filter(f).length/L.length*100);
 function drawLearn(){const L=learners();
