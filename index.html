@@ -836,6 +836,7 @@ input,textarea{font-family:inherit;font-size:inherit;color:inherit}
 .fin3 .tlink{display:block;margin:8px 0 0;padding:0;font-size:18px;font-weight:600;color:#B8005F;text-align:start}
 #bfoot #bPdf{margin-inline:auto 12px}
 .story .zflow .zcd b::after,.zflow li::before{background:var(--y)}.zflow .zar{color:var(--m)}
+.bintro #bStart{margin-top:22px}
 </style>
 </head>
 <body>
@@ -2853,9 +2854,8 @@ const BR=[
  b=>{b.innerHTML=`<div class="bfh"><span class="mascot">${mascot(62)}</span><div><div class="ut">בונים את הכלי ב-${BL.tool}</div><div class="us">הכלי נפתח בחלון נפרד. בוסטי נשאר איתך כאן, צעד אחרי צעד.</div></div></div><div class="bslot"></div>`;$('.bslot',b).appendChild(BD);bFoot(true,'','סיימתי לבנות')},
  b=>bFinish(b)
 ];
-const BIN=['בוחרים משימה אחת שתקל עלייך','קובעים כללים ובוחרים כלי','בונים עם בוסטי,<br>צעד אחרי צעד','מעלים לשרת הארגוני ומשתפים'];
 function bIntro(){if(BD.parentElement!==BSIDE)BSIDE.appendChild(BD);s5.classList.remove('full');
-  $('#bubody').innerHTML=`<div class="bintro"><h2 class="gt">בונים כלי משלך, בארבעה שלבים</h2><p>לא צריך לדעת לתכנת. מתחילים ממשימה אחת מהעבודה שלך.</p><ol>${BST.map((x,k)=>`<li><i>${k+1}</i><b>${x}</b><span>${BIN[k]}</span></li>`).join('')}</ol><button class="btn pri big" id="bStart">בואו נתחיל ${I('arrow')}</button></div>`;
+  $('#bubody').innerHTML=`<div class="bintro"><h2 class="gt">בונים כלי משלך, בארבעה שלבים</h2><p>לא צריך לדעת לתכנת. מתחילים ממשימה אחת מהעבודה שלך.</p><button class="btn pri big" id="bStart">בואו נתחיל ${I('arrow')}</button></div>`;
   if(BL.said<0)sayB.tip('היי נועה, אני כאן איתך לאורך כל הדרך. לוחצים על "בואו נתחיל", ומתחילים מהתכנון.',[]);$('#bfoot').innerHTML='';$('#bStart').onclick=()=>bGo(BL.s)}
 function drawBuild(still){s5.classList.toggle('intro',!BL.begun);if(!BL.begun){bIntro();return}if(BL.s)bKind();const b=$('#bubody'),st=SOF[BL.s],full=BL.s===5;
   /* Boosty moves between the side panel and the middle of the screen, so he goes home before the screen is redrawn */
