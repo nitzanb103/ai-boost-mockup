@@ -1882,6 +1882,7 @@ AI לסיכום רבעון, 8 דק' = AI for quarterly summaries, 8 min
 יותר עובדים מתחילים ללמוד, כי קל לבחור. = More employees start learning, because choosing is easy.
 ההמלצה מבוססת על שלוש תשובות בלבד. שיחת פיתוח עם המנהל נשארת חשובה. = The recommendation is based on only three answers. A development talk with the manager still matters.
 על הפרויקט = About the project
+מעבר להנחיות ביטחון המידע של הארגון = Opening the company's information security guidelines
 בונים עם בוסטי, = Build with Boosty,
 צעד אחרי צעד = step by step
 כניסה לכלי = Open the tool
@@ -2436,10 +2437,7 @@ $('#postMore').onclick=()=>{const s=SOLS.find(x=>x.t==='אישור החזרי ה
   <div class="nlf">${I('mail')}נשלח בכל יום שלישי לכל המשתתפים ב-AI Boost</div>`);modal.classList.add('news');
   $('#nlQ').onclick=()=>$('#toQuarter').click();$('#nlS').onclick=()=>{go(5);openSol(s)}};
 const li=(ic,a)=>a.map(t=>`<li>${I(ic)}${t}</li>`).join('');
-$('#toGuide').onclick=()=>{openModal(`<h3>הנחיות ביטחון מידע</h3>
-  <div class="dolist do"><h4>מותר</h4><ul>${li('check',['לעבוד בכלים הארגוניים המאושרים','להשתמש בנתונים אנונימיים','לבדוק כל תוצר לפני שמשתפים'])}</ul></div>
-  <div class="dolist dont"><h4>אסור</h4><ul>${li('no',['להזין מידע אישי לכלי שלא אושר','להעלות חוזים או דוחות חסויים לכלי חיצוני','לשתף תוצר מחוץ לארגון בלי אישור'])}</ul></div>
-  <div class="mfoot"><span></span><button class="btn pri" id="askBuddySec">לשאול את בוסטי</button></div>`);$('#askBuddySec').onclick=()=>{closeModal();openPop(true)}};
+$('#toGuide').onclick=()=>toast('מעבר להנחיות ביטחון המידע של הארגון');
 
 /* ---------- 2 journey ---------- */
 let SAVED=null;
