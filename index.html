@@ -2012,8 +2012,6 @@ AI לסיכום רבעון, 8 דק' = AI for quarterly summaries, 8 min
 כן, ב-Copilot הארגוני. לפני שמעלים, מסירים שמות ופרטים מזהים. לא בטוחה? אפשר לבדוק איתי. = Yes, in the company's Copilot. Before you upload, remove names and identifying details. Not sure? Check with me.
 בודקת את ההרשאה שלך, ואעדכן אותך עוד היום. = I'm checking your permission and will update you today.
 במאגר הבילדרים לוחצים על "העלאת הפתרון שלי", וממלאים כמה פרטים קצרים. = In the Builders' Hub, click "Upload my solution" and fill in a few short details.
-חדשה = New
-נענתה = Answered
 סיימו = Finished
 העלו תוצר = Shared a tool
 פרק 2 מתוך 5 = Chapter 2 of 5
@@ -3111,7 +3109,7 @@ const post=(root,x,d)=>{const t=$('textarea',root),v=t.value.trim();if(!v){t.foc
 const low=root=>{const t=$('.gtalk',root);if(t)t.scrollTop=t.scrollHeight};
 function drawInbox(){const x=INB[inOpen],n=INB.filter(isNew).length;$('#gInbox').innerHTML=x?`<div class="gmh"><button class="gback" data-back aria-label="חזרה לפניות">${I('right')}</button>${av(x.who)}<h2>${x.who}</h2></div>${talk(x,true)}`
  :`<div class="gmh">${I('mail')}<h2>פניות אליי</h2>${n?`<em class="gnew">${n}</em>`:''}</div>
- <div class="gml">${INB.map((x,k)=>{const f=isNew(x),l=x.m.filter(m=>!m.d).pop();return `<button class="gmr ${f?'new':''}" data-msg="${k}">${av(x.who)}<div><b>${x.who}</b><span>${l.t===x.q?x.s:esc(l.t)}</span></div><em class="gst s${f?0:2}">${f?'חדשה':'נענתה'}</em><time>${x.tm}</time></button>`}).join('')}</div>`;low($('#gInbox'))}
+ <div class="gml">${INB.map((x,k)=>{const f=isNew(x),l=x.m.filter(m=>!m.d).pop();return `<button class="gmr ${f?'new':''}" data-msg="${k}">${av(x.who)}<div><b>${x.who}</b><span>${l.t===x.q?x.s:esc(l.t)}</span></div><time>${x.tm}</time></button>`}).join('')}</div>`;low($('#gInbox'))}
 const pct=(L,f)=>Math.round(L.filter(f).length/L.length*100);
 function drawLearn(){const L=learners();
   $('#gRings').innerHTML=[['בלמידה',LF[1][1],'var(--navy)'],['סיימו',LF[2][1],'var(--y)'],['העלו תוצר',LF[3][1],'#12A566']].map(r=>`<div><div class="gring" style="--p:${pct(L,r[1])}%;--c:${r[2]}"><b dir="ltr">${pct(L,r[1])}%</b></div><span>${r[0]}</span></div>`).join('');
